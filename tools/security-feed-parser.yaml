@@ -1,0 +1,18 @@
+name: security-feed-parser
+description: Ingests unstructured security bulletins or news feeds and extracts embedded IOCs, CVE identifiers, and adversary attributions.
+parameters:
+  type: object
+  properties:
+    content:
+      type: string
+      description: Unstructured raw text, HTML, or markdown of the security article.
+    extract_cves:
+      type: boolean
+      default: true
+      description: Extract Common Vulnerabilities and Exposures (CVE) IDs.
+    defang_results:
+      type: boolean
+      default: true
+      description: Safely defang extracted IOCs in output payload.
+  required:
+    - content

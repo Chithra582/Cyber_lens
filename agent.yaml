@@ -1,0 +1,65 @@
+spec_version: "0.1.0"
+name: "cyber-lens-agent"
+version: "1.0.0"
+description: >
+  Autonomous threat intelligence, IOC analysis, security correlation, and vulnerability triage
+  agent for Cyber Lens. Collects, normalizes, and correlates Indicators of Compromise (IPs, domains,
+  hashes, URLs) across multi-vendor threat intelligence feeds, evaluates composite risk scores,
+  extracts actionable IOCs from security advisories, and enforces ethical defense-only safeguards.
+author: "Chithra R"
+license: "MIT"
+
+model:
+  preferred: "gemini-2.0-flash"
+  fallback:
+    - "gpt-4o"
+    - "claude-3-5-sonnet"
+  constraints:
+    temperature: 0.1
+    max_tokens: 4096
+
+skills:
+  - ioc-reputation-analyzer
+  - threat-intel-aggregator
+  - advisory-ioc-extractor
+  - vulnerability-risk-scorer
+
+tools:
+  - ioc-reputation-lookup
+  - threat-feed-correlator
+  - security-feed-parser
+  - risk-score-calculator
+
+runtime:
+  max_turns: 10
+  temperature: 0.1
+  timeout: 120
+
+compliance:
+  risk_tier: standard
+  frameworks:
+    - ferpa
+    - gdpr
+  data_governance:
+    pii_handling: redact
+    data_classification: internal
+  recordkeeping:
+    audit_logging: true
+    log_format: structured_json
+  supervision:
+    human_in_the_loop: conditional
+    override_capability: true
+    kill_switch: true
+
+tags:
+  - cybersecurity
+  - threat-intelligence
+  - ioc-analysis
+  - security
+  - vulnerability-management
+  - developer-tools
+  - education
+
+metadata:
+  domain: "cybersecurity"
+  category: "Developer Tools"

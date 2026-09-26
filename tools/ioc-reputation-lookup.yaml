@@ -1,0 +1,24 @@
+name: ioc-reputation-lookup
+description: Queries multiple threat intelligence providers for reputation metrics, detection counts, and threat categorizations for an IOC.
+parameters:
+  type: object
+  properties:
+    indicator:
+      type: string
+      description: Target IP, domain, URL, or hash.
+    indicator_type:
+      type: string
+      enum:
+        - ipv4
+        - ipv6
+        - domain
+        - url
+        - hash
+      description: Type classification of the indicator.
+    bypass_cache:
+      type: boolean
+      default: false
+      description: If true, ignores local PostgreSQL cache and queries upstream APIs.
+  required:
+    - indicator
+    - indicator_type

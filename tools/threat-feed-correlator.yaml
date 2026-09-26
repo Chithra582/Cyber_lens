@@ -1,0 +1,22 @@
+name: threat-feed-correlator
+description: Correlates an indicator across historical enterprise lookups, active threat pulses, and associated malware families.
+parameters:
+  type: object
+  properties:
+    indicator:
+      type: string
+      description: Target IOC to correlate.
+    correlation_depth:
+      type: string
+      enum:
+        - basic
+        - intermediate
+        - deep
+      default: intermediate
+      description: Scope of historical and passive DNS correlation.
+    include_mitre_mapping:
+      type: boolean
+      default: true
+      description: Whether to map findings to MITRE ATT&CK techniques.
+  required:
+    - indicator

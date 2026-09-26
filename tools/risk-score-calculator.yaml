@@ -1,0 +1,34 @@
+name: risk-score-calculator
+description: Computes composite threat risk scores, assigns standardized verdicts, and outputs defensive mitigation rules.
+parameters:
+  type: object
+  properties:
+    indicator:
+      type: string
+      description: Target indicator string.
+    provider_detections:
+      type: array
+      items:
+        type: object
+        properties:
+          provider:
+            type: string
+          positives:
+            type: integer
+          total_engines:
+            type: integer
+          last_seen:
+            type: string
+            format: date-time
+        required:
+          - provider
+          - positives
+          - total_engines
+      description: Detection ratios and last-seen timestamps from queried feeds.
+    historical_false_positive:
+      type: boolean
+      default: false
+      description: True if indicator has confirmed historical false-positive tags.
+  required:
+    - indicator
+    - provider_detections

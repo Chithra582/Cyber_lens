@@ -1,5 +1,12 @@
 # 🔍 Cyber Lens
 
+<p align="left">
+  <a href="agent.yaml"><img src="https://img.shields.io/badge/OpenGAP-0.1.0-blue.svg" alt="OpenGAP Spec"></a>
+  <a href="https://app.hidevs.xyz/passport/submit"><img src="https://img.shields.io/badge/GitAgent%20Passport-Ready-green.svg" alt="GitAgent Passport Ready"></a>
+  <a href="agent.yaml"><img src="https://img.shields.io/badge/Category-Developer%20Tools-purple.svg" alt="Category Developer Tools"></a>
+  <a href="EXPLAINABILITY.md"><img src="https://img.shields.io/badge/Compliance-FERPA%20%7C%20GDPR-orange.svg" alt="Compliance FERPA | GDPR"></a>
+</p>
+
 Cyber Lens is a **Threat Intelligence & IOC Analysis Platform** built as part of a month-long open-source contribution event by the **Cyber Security Wing**.
 
 The project focuses on collecting, analyzing, and correlating Indicators of Compromise (IOCs) such as IPs, domains, URLs, and hashes using multiple threat intelligence providers — all wrapped in a clean full-stack architecture.
@@ -149,6 +156,29 @@ By the end of the event, **Cyber Lens** should support:
 - News ingestion with IOC extraction  
 - Analytics dashboard  
 - Clean and stable UI
+
+---
+
+## 🤖 GitAgent Passport Qualification
+
+This repository is compliant with the **OpenGAP Spec 0.1.0** standard and qualified for the [HiDevs GitAgent Passport](https://app.hidevs.xyz/passport/submit).
+
+### Clearance Checkpoints Summary
+
+| Checkpoint | Status | Focus Area | Artifact |
+| :--- | :--- | :--- | :--- |
+| **Checkpoint 1: Validate** | `PASSED` | Schema, Soul, Skills, Tools | [`agent.yaml`](agent.yaml), [`SOUL.md`](SOUL.md), [`skills/`](skills/), [`tools/`](tools/) |
+| **Checkpoint 2: Explain** | `PASSED` | Decision Logic, Data Usage, Limitations | [`EXPLAINABILITY.md`](EXPLAINABILITY.md) |
+| **Checkpoint 3: Export** | `PASSED` | Interoperability & Tool Schemas | [`tools/`](tools/), [`RULES.md`](RULES.md), [`DUTIES.md`](DUTIES.md) |
+
+### Agent Architecture Overview
+
+- **Identity & Ethics**: [`SOUL.md`](SOUL.md) defines core behavioral traits, ethical white-hat posture, and defensive-only mandates.
+- **Operational Rules**: [`RULES.md`](RULES.md) establishes absolute constraints against offensive exploitation, requires mandatory defanging, and enforces rate-limit compliance.
+- **Role Duties**: [`DUTIES.md`](DUTIES.md) defines step-by-step responsibilities across indicator ingestion, multi-feed querying, weighted risk scoring, and remediation packaging.
+- **Transparent Reasoning**: [`EXPLAINABILITY.md`](EXPLAINABILITY.md) documents step-by-step rationale, multi-factor scoring formulas, temporal decay adjustments, and operational boundaries.
+- **Modular Skills**: Located in [`skills/`](skills/) for indicator classification, threat aggregation, advisory extraction, and risk calculation.
+- **Tool Schemas**: Standardized JSON schemas located in [`tools/`](tools/) for reputation lookups, threat correlation, feed parsing, and scoring automation.
 
 ---
 
